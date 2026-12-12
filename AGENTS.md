@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Guidance for AI agents working in this repo.
 
@@ -40,7 +40,19 @@ Skills — the VibeXP knowledge loop: `prime` (read team knowledge before a task
 - Keep the three docs in sync when skills change: the skill's SKILL.md, `plugins/vibexp/README.md`, and the root `README.md` table. Bump `plugins/vibexp/.claude-plugin/plugin.json` `version` on any user-visible change (users only receive updates when it changes).
 - Validate before committing: `claude plugin validate .` and `claude plugin validate plugins/vibexp`.
 - Test locally: `claude plugin marketplace add ./` then `/plugin install vibexp@vibexp`.
-- Ground any new tool usage in the real MCP surface: tool definitions live in the main repo at `vibexp/backend/internal/server/mcp_*.go` (siblings of this repo under `~/Projects/`), the CLI at `cli/` (command flags: `internal/cli/*cmd/`), user docs at https://vibexp.io/docs/ (source: the `docs/` sibling repo).
+- Ground any new tool usage in the real MCP surface: tool definitions live in `vibexp/vibexp` (`backend/internal/server/mcp_*.go`), the CLI in `vibexp/cli` (`internal/cli/*cmd/`), and user docs at https://vibexp.io/docs/.
+
+## Git hooks
+
+Install the local Git hooks once per clone:
+
+```sh
+pre-commit install --install-hooks
+```
+
+- **Commit stage (`pre-commit`)**: merge/case conflict checks, large file & private key checks, YAML/JSON validation, `.env` file guard, and branch protection on `main`.
+- **Push stage (`pre-push`)**: runs `claude plugin validate .` and `claude plugin validate` for each plugin under `plugins/` when `claude` is installed (skips with a notice if `claude` is not on `PATH`).
+- Keep `.pre-commit-config.yaml` in sync if CI workflows or validation commands are added later.
 
 ## License
 
